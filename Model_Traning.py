@@ -31,3 +31,17 @@ for i in range(grid_size):
 plt.xticks(range(grid_size))
 plt.yticks(range(grid_size))
 plt.show()
+
+# Initialize value function
+V = np.zeros((grid_size, grid_size))
+print("Initial Value Function:")
+print(V)
+
+#define possible actions
+actions ={"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
+print("Available Actions:")
+for action, movement in actions.items():
+    print(action, movement)
+
+def is_valid_state(row, col):
+    return 0 <= row < grid_size and 0 <= col < grid_size
