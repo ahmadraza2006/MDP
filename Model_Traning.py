@@ -45,3 +45,26 @@ for action, movement in actions.items():
 
 def is_valid_state(row, col):
     return 0 <= row < grid_size and 0 <= col < grid_size
+
+def value_iteration(V, rewards, gamma, iterations=20):
+    for iteration in range(iterations):
+        new_V = np.copy(V)
+
+        for i in range(grid_size):
+            for j in range(grid_size):
+                possible_values = []
+
+                for action_name, action in actions.items():
+                    ni = i + action[0]
+                    nj = j + action[1]
+
+                    if is_valid_state(ni, nj):
+                        value = rewards[ni, nj] + gamma * V[ni, nj]
+                        possible_values.append(value)
+
+                if possible_values:
+                    new_V[i, j] = max(possible_values)
+
+        V = new_V
+
+    return V
