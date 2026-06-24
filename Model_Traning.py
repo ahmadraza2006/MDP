@@ -68,3 +68,23 @@ def value_iteration(V, rewards, gamma, iterations=20):
         V = new_V
 
     return V
+
+V = np.zeros((grid_size, grid_size))
+V = value_iteration(V, rewards, gamma, iterations=20)
+
+print("Final Value Function after Value Iteration:")
+print(np.round(V, 2))
+
+# visualising the value function
+plt.figure(figsize=(5, 5))
+plt.imshow(V)
+plt.colorbar(label="State Value")
+plt.title("Value Function")
+
+for i in range(grid_size):
+    for j in range(grid_size):
+        plt.text(j, i, round(V[i, j], 2), ha='center', va='center', fontsize=12)
+
+plt.xticks(range(grid_size))
+plt.yticks(range(grid_size))
+plt.show()
