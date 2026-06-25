@@ -69,6 +69,7 @@ def value_iteration(V, rewards, gamma, iterations=20):
 
     return V
 
+#run the value iteration algorithm
 V = np.zeros((grid_size, grid_size))
 V = value_iteration(V, rewards, gamma, iterations=20)
 
@@ -84,6 +85,28 @@ plt.title("Value Function")
 for i in range(grid_size):
     for j in range(grid_size):
         plt.text(j, i, round(V[i, j], 2), ha='center', va='center', fontsize=12)
+
+# visualizing the policy using arrwos
+plt.xticks(range(grid_size))
+plt.yticks(range(grid_size))
+plt.show()
+
+arrow_map = {
+    "U": "↑",
+    "D": "↓",
+    "L": "←",
+    "R": "→"
+}
+
+plt.figure(figsize=(5, 5))
+plt.imshow(V)
+plt.colorbar(label="State Value")
+plt.title("Policy Arrows")
+
+for i in range(grid_size):
+    for j in range(grid_size):
+        arrow = arrow_map.get(policy[i, j], "")
+        plt.text(j, i, arrow, ha='center', va='center', fontsize=24)
 
 plt.xticks(range(grid_size))
 plt.yticks(range(grid_size))
